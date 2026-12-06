@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="100% Fresh Veg Burgers, Non-Veg Burgers, Snacks & Extras at MoonLight Burgers. Order on WhatsApp or call 9824557353." />
+  <title>MoonLight Burgers — 100% Fresh Burgers, Snacks &amp; Extras</title>
+  <style>
+    :root {
+      --ink: #17120f;
+      --cream: #fffaf2;
+      --forest: #1b5e20;
+      --orange: #f45d22;
+      --gold: #ffc857;
+      --red: #d32f2f;
+      --muted: #5f5750;
+      --card: #ffffff;
+      --border: #ebe0cf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(23, 18, 15, 0.96);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 5vw;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .fresh-pill {
+      background: var(--forest);
+      color: #e3ffe8;
+      border: 1px solid #4caf50;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-call {
+      background: var(--orange);
+      color: #ffffff !important;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem !important;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 7vw;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+      background: radial-gradient(circle at 78% 35%, #2b6625 0%, #193418 45%, #17120f 85%);
+      color: #ffffff;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--gold);
+      border: 1px solid rgba(255, 200, 87, 0.35);
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .eyebrow.fresh {
+      background: rgba(76, 175, 80, 0.18);
+      color: #b5f7be;
+      border-color: rgba(129, 199, 132, 0.45);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.8vw, 4.6rem);
+      line-height: 1.02;
+      margin: 12px 0 16px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      color: #ece3d7;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      max-width: 540px;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--orange);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta:hover {
+      background: #ff6e36;
+      transform: translateY(-2px);
+    }
+
+    .cta-secondary {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .cta-secondary:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+      border: 2px solid rgba(255, 200, 87, 0.45);
+      background: #221914;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(23, 18, 15, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-caption strong { color: var(--gold); }
+
+    /* Sections */
+    section { padding: 64px 7vw; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-head .kicker {
+      color: var(--forest);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 0.76rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      margin: 8px 0 10px;
+      letter-spacing: -0.6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 600px;
+      line-height: 1.58;
+      font-size: 0.98rem;
+    }
+
+    /* Age Groups Section */
+    .generations-section { background: #f6f0e4; }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .gen-card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(23, 18, 15, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gen-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .gen-card.img-top img {
+      object-position: center 15%;
+    }
+
+    .gen-card.img-chef img {
+      object-position: center 18%;
+    }
+
+    .gen-card.img-center img {
+      object-position: center center;
+    }
+
+    .gen-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .gen-age {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--orange);
+      margin-bottom: 5px;
+    }
+
+    .gen-card h3 {
+      margin: 0 0 7px;
+      font-size: 1.12rem;
+    }
+
+    .gen-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .gen-pick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #efe6d8;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Menu Filter */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      border: 1px solid #d8ccb9;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--forest); }
+
+    .filter-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+
+    .category-block { margin-bottom: 46px; }
+
+    .category-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e7dccb;
+    }
+
+    .category-title h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.3px;
+    }
+
+    .category-title span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .item {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(23, 18, 15, 0.05);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(23, 18, 15, 0.09);
+    }
+
+    .food-img-wrap {
+      position: relative;
+      height: 190px;
+      background: #f3eadc;
+      overflow: hidden;
+    }
+
+    .food-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .diet-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .dot-veg {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: #1b8a32;
+      display: inline-block;
+    }
+
+    .dot-nonveg {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: #d32f2f;
+      display: inline-block;
+    }
+
+    .item-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff1dc;
+      color: #964810;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 9px;
+      width: max-content;
+    }
+
+    .item h4 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .item p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f3ece1;
+    }
+
+    .price {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .add {
+      border: 0;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 25px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .add:hover { background: var(--orange); }
+    .add:active { transform: scale(0.97); }
+
+    /* Custom Note Banner */
+    .note-banner {
+      background: #fff6dc;
+      border: 1.5px solid #e6be5a;
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .note-banner strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+      color: #462800;
+    }
+
+    .note-banner p {
+      margin: 0;
+      color: #5d3d10;
+      font-size: 0.92rem;
+    }
+
+    .note-cta {
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Order Section */
+    .order {
+      background: #182716;
+      color: #ffffff;
+    }
+
+    .order .section-head .kicker { color: var(--gold); }
+    .order .section-head p { color: #dce7d8; }
+
+    .order-wrap {
+      max-width: 960px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .cart, .form-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .cart h3, .form-card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .cart-meta strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #ded6ce;
+      background: #fff8ed;
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background: #ffe4b6; }
+
+    .qty-val {
+      min-width: 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .line-price {
+      font-weight: 800;
+      min-width: 52px;
+      text-align: right;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding-top: 16px;
+    }
+
+    .quick-extras {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #ddd2c4;
+    }
+
+    .quick-extras-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid #e2d4c2;
+      background: #fff8ed;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover { background: #ffe4b6; }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #ded6ce;
+      border-radius: 10px;
+      margin: 6px 0 12px;
+      font: inherit;
+      background: #fffdfb;
+      color: var(--ink);
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid rgba(27, 94, 32, 0.25);
+      border-color: var(--forest);
+    }
+
+    .loc-box {
+      background: #f5faf5;
+      border: 1px solid #cce3cf;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .loc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .loc-btn {
+      border: 1px solid var(--forest);
+      background: #ffffff;
+      color: var(--forest);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .loc-btn:hover, .loc-btn.attached {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .loc-clear {
+      border: 0;
+      background: transparent;
+      color: #9b4b13;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .loc-status {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #28492c;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* Payment Mode & UPI QR Box */
+    .pay-section {
+      margin: 6px 0 14px;
+    }
+
+    .pay-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .pay-option {
+      border: 1.5px solid #ded6ce;
+      background: #fffdfb;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .pay-option:hover {
+      border-color: var(--forest);
+    }
+
+    .pay-option.active {
+      background: #edf7ee;
+      border-color: var(--forest);
+      box-shadow: 0 3px 10px rgba(27, 94, 32, 0.12);
+    }
+
+    .pay-option strong {
+      display: block;
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+
+    .pay-option span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .upi-panel {
+      margin-top: 12px;
+      background: #f8fbf8;
+      border: 1.5px solid #bfe0c3;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .upi-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d9ebd9;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .upi-summary-bar .pay-now-amt {
+      color: var(--forest);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .upi-summary-bar .cod-bal {
+      color: #8a4b08;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid #dce8dd;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .qr-frame img {
+      width: 176px;
+      height: 176px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-apps-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+    }
+
+    .upi-id-pill {
+      background: #ffffff;
+      border: 1px dashed #9fc5a3;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--ink);
+      user-select: all;
+    }
+
+    .copy-upi-btn {
+      border: 1px solid var(--forest);
+      background: #ffffff;
+      color: var(--forest);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-upi-btn:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .upi-app-link {
+      display: inline-block;
+      width: 100%;
+      background: #1a56db;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      transition: background 0.18s ease;
+    }
+
+    .upi-app-link:hover {
+      background: #1648b8;
+    }
+
+    .utr-field-wrap {
+      text-align: left;
+    }
+
+    .utr-field-wrap input {
+      margin-bottom: 2px;
+      background: #ffffff;
+    }
+
+    .submit {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #1ea852;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .submit:hover { background: #179145; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #9b4b13;
+      min-height: 18px;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #746b63;
+      line-height: 1.5;
+      margin: 8px 0 0;
+    }
+
+    footer {
+      padding: 28px 7vw;
+      background: #120d0a;
+      color: #d8c9bb;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    footer strong { color: var(--gold); }
+    footer a { color: #a5f5b3; text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 1024px) {
+      .gen-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 52px;
+      }
+      .hero p, .hero-actions {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-media img { height: 300px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .order-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .site-header { padding: 12px 16px; }
+      .brand { font-size: 1rem; }
+      nav { gap: 10px; }
+      nav a { font-size: 0.78rem; }
+      section { padding: 48px 18px; }
+      .gen-grid, .menu-grid { grid-template-columns: 1fr; }
+      .food-img-wrap { height: 180px; }
+      .pay-modes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span>🌙 MOONLIGHT</span> BURGERS
+      <span class="fresh-pill">100% Fresh</span>
+    </div>
+    <nav>
+      <a href="#generations">For Everyone</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a class="nav-call" href="tel:9824557353">📞 9824557353</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-badges">
+          <span class="eyebrow fresh">✓ 100% Fresh</span>
+          <span class="eyebrow">📅 Starts from 1st December</span>
+        </div>
+        <h1>FRESH BURGERS.<br />EVERY CRAVING.<br /><span style="color:#ffc857">MOONLIGHT STYLE.</span></h1>
+        <p>From mild cheesy bites for kids to spicy burgers and crunchy chicken favourites, MoonLight Burgers serves fresh veg burgers, non-veg burgers, snacks, and custom extras made your way.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#menu">EXPLORE FULL MENU ↓</a>
+          <a class="cta-secondary" href="#order">ORDER ON WHATSAPP ↗</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img alt="Fresh gourmet burger with melted cheese, lettuce, and tomato on a toasted bun" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/900x600/193418/ffc857?text=MoonLight+Burgers'" />
+        <div class="hero-caption">
+          <span><strong>Order Now:</strong> 9824557353</span>
+          <span>100% Fresh • Veg &amp; Non-Veg</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="generations-section" id="generations">
+      <div class="section-head">
+        <div class="kicker">Loved by every age group</div>
+        <h2>Burgers Made for Every Generation</h2>
+        <p>Simple, tasty choices for kids, teens, working adults, and families—all freshly prepared to order.</p>
+      </div>
+      <div class="gen-grid">
+        <article class="gen-card img-center">
+          <img alt="Warm cheesy burger with melted cheese and golden fries" src="https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/600x400/fff6dc/17120f?text=Kids+Pick'" />
+          <div class="gen-body">
+            <span class="gen-age">Kids &amp; Junior Foodies</span>
+            <h3>Cheesy &amp; Mild</h3>
+            <p>Soft buns, super cheesy fillings, mild salsa, and golden fries that little ones love.</p>
+            <div class="gen-pick">
+              <span>Cheese Burst - Kids Burger (₹200)</span>
+              <button class="add" onclick="addItem('veg-cheese-burst')" type="button">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gen-card img-center">
+          <img alt="Spicy tandoori tikka style burger with fresh toppings and sauce" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/600x400/fff6dc/17120f?text=Tikka+The+Burger'" />
+          <div class="gen-body">
+            <span class="gen-age">Working Adults</span>
+            <h3>Quick &amp; Filling</h3>
+            <p>Tandoori tikka, creamy chicken, and crunchy patties for a satisfying meal or break.</p>
+            <div class="gen-pick">
+              <span>Tikka The Burger (₹130)</span>
+              <button class="add" onclick="addItem('nonveg-tikka')" type="button">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gen-card img-center">
+          <img alt="Warm inviting table spread with classic burgers and comfort food" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/600x400/fff6dc/17120f?text=Family+Pick'" />
+          <div class="gen-body">
+            <span class="gen-age">Parents &amp; Family</span>
+            <h3>Classic &amp; Comforting</h3>
+            <p>Fresh veggies, creamy coleslaw, and familiar favourites everyone enjoys together.</p>
+            <div class="gen-pick">
+              <span>Coleslaw Burger (₹150)</span>
+              <button class="add" onclick="addItem('veg-coleslaw')" type="button">+ Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <div class="kicker">100% Fresh • Starts from 1st December</div>
+        <h2>The MoonLight Burgers Menu</h2>
+        <p>Select a category or browse all items below—tap <strong>+ Add</strong> to build your WhatsApp order.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter menu categories">
+        <button class="filter-btn active" data-filter="all" onclick="setCategoryFilter('all')" type="button">All Items</button>
+        <button class="filter-btn" data-filter="Veg Burger" onclick="setCategoryFilter('Veg Burger')" type="button">Veg Burger</button>
+        <button class="filter-btn" data-filter="Non Veg Burger" onclick="setCategoryFilter('Non Veg Burger')" type="button">Non Veg Burger</button>
+        <button class="filter-btn" data-filter="Snacks" onclick="setCategoryFilter('Snacks')" type="button">Snacks</button>
+        <button class="filter-btn" data-filter="Extras" onclick="setCategoryFilter('Extras')" type="button">Extras</button>
+      </div>
+
+      <div id="menuSections"></div>
+
+      <div class="note-banner">
+        <div>
+          <strong>📝 Note: Customise Your Burger</strong>
+          <p>Please tell if you don't want anything in burger while placing the order.</p>
+        </div>
+        <a class="note-cta" href="#notes">Add Custom Note ↓</a>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="section-head">
+        <div class="kicker">Fast WhatsApp Ordering</div>
+        <h2>Order from MoonLight Burgers</h2>
+        <p>Review your items, enter your delivery details, and send directly to <strong>9824557353</strong> on WhatsApp.</p>
+      </div>
+
+      <div class="order-wrap">
+        <div class="cart">
+          <h3>🛒 Your Order</h3>
+          <div id="cartItems"><p class="hint">Your cart is empty. Add any burger, snack, or extra from the menu.</p></div>
+          <div class="total"><span>Total</span><span id="total">₹0</span></div>
+
+          <div class="quick-extras">
+            <span class="quick-extras-label">Quick-Add Extras</span>
+            <div class="quick-chips">
+              <button class="chip-btn" onclick="addItem('extra-cheese')" type="button">+ Cheese Patty (₹60)</button>
+              <button class="chip-btn" onclick="addItem('extra-sauce')" type="button">+ Sauce (₹45)</button>
+              <button class="chip-btn" onclick="addItem('extra-egg')" type="button">+ Egg (₹45)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Delivery &amp; Customisation Details</h3>
+          <form id="orderForm">
+            <label for="customer">Your name</label>
+            <input id="customer" placeholder="Enter your name" required type="text" />
+
+            <label for="phone">Phone number</label>
+            <input id="phone" inputmode="numeric" pattern="[0-9+ -]{10,15}" placeholder="Your contact number" required type="tel" />
+
+            <label for="address">Full delivery address</label>
+            <textarea id="address" placeholder="House/flat, street, area, city, landmark" required rows="3"></textarea>
+
+            <div class="loc-box">
+              <div class="loc-actions">
+                <button class="loc-btn" id="locBtn" onclick="fetchCurrentLocation()" type="button">📍 Share Current GPS Location</button>
+                <button class="loc-clear" id="locClearBtn" onclick="clearLocation()" style="display:none" type="button">Remove</button>
+              </div>
+              <div class="loc-status" id="locStatus">Optional: Attach your live GPS map pin so delivery is faster.</div>
+            </div>
+
+            <div class="pay-section">
+              <label>Payment Option</label>
+              <div class="pay-modes" role="radiogroup" aria-label="Select payment mode">
+                <button class="pay-option active" data-mode="full" onclick="setPaymentMode('full')" type="button">
+                  <strong>Full Online</strong>
+                  <span>100% UPI / QR</span>
+                </button>
+                <button class="pay-option" data-mode="half" onclick="setPaymentMode('half')" type="button">
+                  <strong>Half Advance</strong>
+                  <span>50% Now + 50% COD</span>
+                </button>
+                <button class="pay-option" data-mode="cod" onclick="setPaymentMode('cod')" type="button">
+                  <strong>Cash on Delivery</strong>
+                  <span>Pay 100% on Arrival</span>
+                </button>
+              </div>
+
+              <div class="upi-panel" id="upiPanel">
+                <div class="upi-summary-bar">
+                  <div>
+                    <div class="hint" style="margin:0">Pay Online Now</div>
+                    <div class="pay-now-amt" id="payNowAmount">₹0</div>
+                  </div>
+                  <div class="cod-bal" id="balanceDueText">Balance on Delivery: ₹0</div>
+                </div>
+
+                <div class="qr-frame">
+                  <img id="upiQrImg" alt="Scan UPI QR Code to pay MoonLight Burgers" src="https://placehold.co/220x220/ffffff/17120f?text=Add+Items+For+QR" />
+                  <span class="qr-apps-hint">Scan with GPay • PhonePe • Paytm • BHIM</span>
+                </div>
+
+                <div class="upi-id-row">
+                  <span>UPI ID:</span>
+                  <code class="upi-id-pill" id="upiIdDisplay">9824557353@upi</code>
+                  <button class="copy-upi-btn" id="copyUpiBtn" onclick="copyUpiId()" type="button">Copy UPI ID</button>
+                </div>
+
+                <a class="upi-app-link" id="upiAppLink" href="#">📲 Pay ₹0 via UPI App</a>
+
+                <div class="utr-field-wrap">
+                  <label for="utrInput">UPI Transaction ID / UTR (optional)</label>
+                  <input id="utrInput" maxlength="24" placeholder="Enter last 4-12 digits of UPI Ref / UTR after paying" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <label for="notes">Extra instructions / items to skip</label>
+            <textarea id="notes" placeholder="Please tell if you don't want anything in burger while placing the order." rows="2"></textarea>
+
+            <button class="submit" type="submit">ORDER ON WHATSAPP (9824557353) ↗</button>
+            <div class="status-msg" id="statusMsg" role="status"></div>
+            <p class="hint">WhatsApp opens with your complete order, payment mode, map pin (if shared), and customisation note ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>🌙 MOONLIGHT BURGERS</strong> · 100% Fresh · Starts from 1st December<br />
+    Order Now: <a href="tel:9824557353">9824557353</a> · Please tell if you don't want anything in burger while placing the order.
+  </footer>
+
+  <script>
+    var WHATSAPP_NUMBER = "919824557353";
+    var UPI_ID = "maishakadri410@oksbi";
+    var UPI_PAYEE_NAME = "MoonLight Burgers";
+
+    var CATEGORIES = [
+      {
+        name: "Veg Burger",
+        subtitle: "100% Fresh vegetarian burgers with crisp veggies & sauces"
+      },
+      {
+        name: "Non Veg Burger",
+        subtitle: "Chicken & egg burgers prepared fresh to order"
+      },
+      {
+        name: "Snacks",
+        subtitle: "Crispy sides to pair with any burger"
+      },
+      {
+        name: "Extras",
+        subtitle: "Add extra cheese patty, sauce, or egg to your order"
+      }
+    ];
+
+    var MENU_ITEMS = [
+      // Veg Burger (6)
+      {
+        id: "veg-shakahari",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Shakahari",
+        desc: "Crispy veggie patty with spicy sauce, onion, tomato, lettuce.",
+        price: 100,
+        tag: "CLASSIC VEG",
+        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "veg-spicy-paneer",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Spicy Paneer",
+        desc: "Spicy marinated crispy paneer with creamy sauce and veggies.",
+        price: 130,
+        tag: "PANEER HIT",
+        img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "veg-mexicano",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Mexicano",
+        desc: "Spicy Mexican-style veg burger with sauce and capsicum.",
+        price: 160,
+        tag: "SPICY MEXICAN",
+        img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "veg-coleslaw",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Coleslaw Burger",
+        desc: "Creamy coleslaw with fresh cabbage mix.",
+        price: 150,
+        tag: "CREAMY CRUNCH",
+        img: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "veg-schezwan-paneer",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Schezwan Paneer",
+        desc: "Spicy paneer burger with schezwan sauce and veggies.",
+        price: 150,
+        tag: "SCHEZWAN KICK",
+        img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "veg-cheese-burst",
+        category: "Veg Burger",
+        diet: "veg",
+        name: "Cheese Burst - Kids Burger",
+        desc: "Super cheesy burger with soft bun and mild salsa sauce.",
+        price: 200,
+        tag: "KIDS FAVOURITE",
+        img: "https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=1200&q=85"
+      },
+
+      // Non Veg Burger (5)
+      {
+        id: "nonveg-tikka",
+        category: "Non Veg Burger",
+        diet: "nonveg",
+        name: "Tikka The Burger",
+        desc: "Marinated tandoori chicken with tangy sauce, onion, tomato, capsicum & spicy mayo.",
+        price: 130,
+        tag: "TANDOORI TIKKA",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "nonveg-russian-chicken",
+        category: "Non Veg Burger",
+        diet: "nonveg",
+        name: "Russian Chicken",
+        desc: "Creamy salted chicken with special Russian sauce.",
+        price: 140,
+        tag: "CREAMY CHICKEN",
+        img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "nonveg-fire-chicken",
+        category: "Non Veg Burger",
+        diet: "nonveg",
+        name: "Fire Chicken",
+        desc: "Spicy marinated chicken with onion, capsicum, lettuce and smoky mayo.",
+        price: 150,
+        tag: "HOT & SMOKY",
+        img: "https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "nonveg-crisp-chicken",
+        category: "Non Veg Burger",
+        diet: "nonveg",
+        name: "Crisp Chicken Crispy",
+        desc: "Double crunchy chicken patty with tangy sauce and melted lettuce.",
+        price: 180,
+        tag: "DOUBLE CRUNCH",
+        img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "nonveg-ande-ka-funda",
+        category: "Non Veg Burger",
+        diet: "nonveg",
+        name: "Ande Ka Funda",
+        desc: "Egg special burger with crispy sauce, onion and fresh veggies.",
+        price: 100,
+        tag: "EGG SPECIAL",
+        img: "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=1200&q=85"
+      },
+
+      // Snacks (2)
+      {
+        id: "snack-fries",
+        category: "Snacks",
+        diet: "veg",
+        name: "Crispy Fries",
+        desc: "Golden, crisp french fries served hot and seasoned.",
+        price: 90,
+        tag: "CRISP SIDE",
+        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "snack-nuggets",
+        category: "Snacks",
+        diet: "nonveg",
+        name: "Crispy Chicken Nuggets",
+        desc: "Bite-sized golden chicken nuggets with a crunchy exterior.",
+        price: 100,
+        tag: "PARTY BITE",
+        img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1200&q=85"
+      },
+
+      // Extras (3)
+      {
+        id: "extra-cheese",
+        category: "Extras",
+        diet: "veg",
+        name: "Cheese Patty",
+        desc: "Extra cheesy patty add-on for rich indulgent bites.",
+        price: 60,
+        tag: "EXTRA CHEESY",
+        img: "https://images.unsplash.com/photo-1513185158878-8d8c2a2a3da3?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "extra-sauce",
+        category: "Extras",
+        diet: "veg",
+        name: "Sauce",
+        desc: "Extra signature dip/sauce portion for your burger or snacks.",
+        price: 45,
+        tag: "EXTRA DIP",
+        img: "https://images.unsplash.com/photo-1472476443511-c4bd1c8d9e2b?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        id: "extra-egg",
+        category: "Extras",
+        diet: "nonveg",
+        name: "Egg",
+        desc: "Fresh egg add-on to make your burger extra filling.",
+        price: 45,
+        tag: "EXTRA EGG",
+        img: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1200&q=85"
+      }
+    ];
+
+    var cart = {};
+    var activeCategory = "all";
+    var sharedLocation = null;
+    var paymentMode = "full"; // 'full' | 'half' | 'cod'
+
+    function money(n) {
+      return "₹" + Number(n || 0);
+    }
+
+    function getPaymentBreakdown(total) {
+      var cleanTotal = Math.max(0, Math.round(Number(total || 0)));
+      if (paymentMode === "half") {
+        var halfPay = Math.round(cleanTotal / 2);
+        return {
+          mode: "half",
+          label: "Half Advance Online (50%)",
+          payNow: halfPay,
+          balance: Math.max(0, cleanTotal - halfPay)
+        };
+      }
+      if (paymentMode === "cod") {
+        return {
+          mode: "cod",
+          label: "Cash on Delivery (COD)",
+          payNow: 0,
+          balance: cleanTotal
+        };
+      }
+      return {
+        mode: "full",
+        label: "Full Online Payment (100%)",
+        payNow: cleanTotal,
+        balance: 0
+      };
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      var buttons = document.querySelectorAll(".pay-option");
+      buttons.forEach(function(btn) {
+        if (btn.getAttribute("data-mode") === mode) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      updatePaymentUi();
+    }
+
+    function updatePaymentUi() {
+      var summary = getCartSummary();
+      var breakdown = getPaymentBreakdown(summary.total);
+
+      var upiPanel = document.getElementById("upiPanel");
+      var payNowEl = document.getElementById("payNowAmount");
+      var balanceEl = document.getElementById("balanceDueText");
+      var qrImg = document.getElementById("upiQrImg");
+      var upiLink = document.getElementById("upiAppLink");
+      var upiIdEl = document.getElementById("upiIdDisplay");
+
+      if (upiIdEl) upiIdEl.textContent = UPI_ID;
+      if (!upiPanel) return;
+
+      if (breakdown.mode === "cod") {
+        upiPanel.style.display = "none";
+        return;
+      }
+
+      upiPanel.style.display = "block";
+      if (payNowEl) payNowEl.textContent = money(breakdown.payNow);
+      if (balanceEl) {
+        balanceEl.textContent = breakdown.balance > 0
+          ? "Balance on Delivery: " + money(breakdown.balance)
+          : "No balance due on delivery";
+      }
+
+      var noteText = breakdown.mode === "half"
+        ? "MoonLight Burgers 50% Advance"
+        : "MoonLight Burgers Full Order";
+
+      var upiUri =
+        "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
+        "&pn=" + encodeURIComponent(UPI_PAYEE_NAME) +
+        "&am=" + encodeURIComponent(breakdown.payNow.toFixed(2)) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent(noteText);
+
+      if (upiLink) {
+        upiLink.href = upiUri;
+        upiLink.textContent = breakdown.payNow > 0
+          ? "📲 Pay " + money(breakdown.payNow) + " via UPI App"
+          : "📲 Add items above to pay via UPI App";
+      }
+
+      if (qrImg) {
+        if (breakdown.payNow > 0) {
+          qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(upiUri);
+          qrImg.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/220x220/ffffff/17120f?text=" + encodeURIComponent("UPI: " + UPI_ID + "\nPay " + money(breakdown.payNow));
+          };
+        } else {
+          qrImg.src = "https://placehold.co/220x220/ffffff/17120f?text=Add+Items+For+QR";
+        }
+      }
+    }
+
+    function copyUpiId() {
+      var btn = document.getElementById("copyUpiBtn");
+      var tempInput = document.createElement("input");
+      tempInput.value = UPI_ID;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        if (btn) {
+          btn.textContent = "✓ Copied!";
+          setTimeout(function() { btn.textContent = "Copy UPI ID"; }, 2000);
+        }
+      } catch (e) {
+        setStatus("UPI ID: " + UPI_ID);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function findItemById(id) {
+      for (var i = 0; i < MENU_ITEMS.length; i++) {
+        if (MENU_ITEMS[i].id === id) return MENU_ITEMS[i];
+      }
+      return null;
+    }
+
+    function setStatus(msg) {
+      var el = document.getElementById("statusMsg");
+      if (el) el.textContent = msg || "";
+    }
+
+    function setLocStatus(msg) {
+      var el = document.getElementById("locStatus");
+      if (el) el.textContent = msg;
+    }
+
+    function updateLocationUi() {
+      var btn = document.getElementById("locBtn");
+      var clearBtn = document.getElementById("locClearBtn");
+      if (!btn || !clearBtn) return;
+
+      if (sharedLocation) {
+        btn.textContent = "✓ GPS Location Attached";
+        btn.classList.add("attached");
+        clearBtn.style.display = "inline-block";
+        setLocStatus(
+          "Pinned: " + sharedLocation.lat.toFixed(6) + ", " + sharedLocation.lng.toFixed(6) +
+          " (±" + Math.round(sharedLocation.accuracy) + "m accuracy) — Map link will be included in WhatsApp order."
+        );
+      } else {
+        btn.textContent = "📍 Share Current GPS Location";
+        btn.classList.remove("attached");
+        clearBtn.style.display = "none";
+        setLocStatus("Optional: Attach your live GPS map pin so delivery is faster.");
+      }
+    }
+
+    function fetchCurrentLocation() {
+      if (!navigator.geolocation) {
+        setLocStatus("Your browser does not support GPS location. Please type your full delivery address above.");
+        return;
+      }
+
+      var btn = document.getElementById("locBtn");
+      if (btn) btn.textContent = "📡 Detecting location...";
+      setLocStatus("Requesting GPS coordinates—please allow location access if prompted.");
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          sharedLocation = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            accuracy: pos.coords.accuracy || 0
+          };
+          updateLocationUi();
+        },
+        function(err) {
+          sharedLocation = null;
+          updateLocationUi();
+          if (err && err.code === 1) {
+            setLocStatus("Location permission was denied. You can still order using your typed delivery address.");
+          } else {
+            setLocStatus("Could not fetch GPS location right now. Please make sure location/GPS is turned on or type your address.");
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 0
+        }
+      );
+    }
+
+    function clearLocation() {
+      sharedLocation = null;
+      updateLocationUi();
+    }
+
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      var buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach(function(btn) {
+        if (btn.getAttribute("data-filter") === category) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      renderMenu();
+    }
+
+    function dietBadgeHtml(diet) {
+      if (diet === "nonveg") {
+        return '<span class="diet-badge"><span class="dot-nonveg"></span>Non-Veg</span>';
+      }
+      return '<span class="diet-badge"><span class="dot-veg"></span>Veg</span>';
+    }
+
+    function renderMenu() {
+      var container = document.getElementById("menuSections");
+      if (!container) return;
+
+      var visibleCategories = activeCategory === "all"
+        ? CATEGORIES
+        : CATEGORIES.filter(function(c) { return c.name === activeCategory; });
+
+      container.innerHTML = visibleCategories.map(function(cat) {
+        var items = MENU_ITEMS.filter(function(item) { return item.category === cat.name; });
+        var cardsHtml = items.map(function(item) {
+          var fallbackUrl = "https://placehold.co/600x400/fff1dc/17120f?text=" + encodeURIComponent(item.name);
+          return (
+            '<article class="item">' +
+              '<div class="food-img-wrap">' +
+                '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" onerror="this.src=\'' + escapeHtml(fallbackUrl) + '\'" />' +
+                dietBadgeHtml(item.diet) +
+              '</div>' +
+              '<div class="item-body">' +
+                '<span class="tag">' + escapeHtml(item.tag) + '</span>' +
+                '<h4>' + escapeHtml(item.name) + '</h4>' +
+                '<p>' + escapeHtml(item.desc) + '</p>' +
+                '<div class="price-row">' +
+                  '<span class="price">' + money(item.price) + '</span>' +
+                  '<button class="add" type="button" onclick="addItem(\'' + item.id + '\')">+ Add</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        return (
+          '<div class="category-block">' +
+            '<div class="category-title">' +
+              '<h3>' + escapeHtml(cat.name) + '</h3>' +
+              '<span>' + escapeHtml(cat.subtitle) + '</span>' +
+            '</div>' +
+            '<div class="menu-grid">' + cardsHtml + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function addItem(id) {
+      var item = findItemById(id);
+      if (!item) return;
+      cart[id] = (cart[id] || 0) + 1;
+      setStatus("Added " + item.name + " to your order.");
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+      renderCart();
+    }
+
+    function getCartSummary() {
+      var lines = [];
+      var total = 0;
+
+      MENU_ITEMS.forEach(function(item) {
+        var qty = cart[item.id] || 0;
+        if (qty > 0) {
+          var subtotal = item.price * qty;
+          total += subtotal;
+          lines.push({
+            item: item,
+            qty: qty,
+            subtotal: subtotal
+          });
+        }
+      });
+
+      return { lines: lines, total: total };
+    }
+
+    function renderCart() {
+      var cartEl = document.getElementById("cartItems");
+      var totalEl = document.getElementById("total");
+      if (!cartEl || !totalEl) return;
+
+      var summary = getCartSummary();
+      if (summary.lines.length === 0) {
+        cartEl.innerHTML = '<p class="hint">Your cart is empty. Add any burger, snack, or extra from the menu.</p>';
+        totalEl.textContent = money(0);
+        updatePaymentUi();
+        return;
+      }
+
+      cartEl.innerHTML = summary.lines.map(function(row) {
+        return (
+          '<div class="cart-line">' +
+            '<div class="cart-meta">' +
+              '<strong>' + escapeHtml(row.item.name) + '</strong>' +
+              '<span class="hint">' + money(row.item.price) + ' each</span>' +
+            '</div>' +
+            '<div class="qty-box">' +
+              '<button class="qty-btn" type="button" aria-label="Decrease quantity" onclick="changeQty(\'' + row.item.id + '\', -1)">−</button>' +
+              '<span class="qty-val">' + row.qty + '</span>' +
+              '<button class="qty-btn" type="button" aria-label="Increase quantity" onclick="changeQty(\'' + row.item.id + '\', 1)">+</button>' +
+              '<span class="line-price">' + money(row.subtotal) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      totalEl.textContent = money(summary.total);
+      updatePaymentUi();
+    }
+
+    function buildWhatsAppMessage(customer, phone, address, notes, summary, loc, breakdown, utr) {
+      var lines = [
+        "🌙 *MOONLIGHT BURGERS — NEW ORDER*",
+        "_100% Fresh_",
+        "",
+        "*Items Ordered:*"
+      ];
+
+      summary.lines.forEach(function(row) {
+        lines.push("• " + row.qty + " × " + row.item.name + " (" + row.item.category + ") — " + money(row.subtotal));
+      });
+
+      lines.push("");
+      lines.push("*Total Amount:* " + money(summary.total));
+      lines.push("*Payment Option:* " + breakdown.label);
+
+      if (breakdown.mode !== "cod") {
+        lines.push("*Payable Online Amount:* " + money(breakdown.payNow) + " (via UPI: " + UPI_ID + ")");
+        lines.push("*Balance on Delivery:* " + money(breakdown.balance));
+        if (utr) {
+          lines.push("*UPI Transaction ID / UTR:* " + utr);
+        }
+      } else {
+        lines.push("*Balance on Delivery:* " + money(breakdown.balance));
+      }
+
+      lines.push("");
+      lines.push("*Customer:* " + customer);
+      lines.push("*Phone:* " + phone);
+      lines.push("*Delivery Address:* " + address);
+
+      if (loc) {
+        var mapLink = "https://www.google.com/maps?q=" + loc.lat.toFixed(6) + "," + loc.lng.toFixed(6);
+        lines.push("*Live GPS Location:* " + mapLink);
+        lines.push("_Coordinates: " + loc.lat.toFixed(6) + ", " + loc.lng.toFixed(6) + "_");
+      }
+
+      if (notes) {
+        lines.push("*Customisation / Note:* " + notes);
+      }
+
+      return lines.join("\n");
+    }
+
+    function initStore() {
+      renderMenu();
+      renderCart();
+      updateLocationUi();
+      updatePaymentUi();
+
+      var form = document.getElementById("orderForm");
+      if (form) {
+        form.addEventListener("submit", function(ev) {
+          ev.preventDefault();
+
+          var summary = getCartSummary();
+          if (summary.lines.length === 0) {
+            setStatus("Please add at least one item from the menu first.");
+            return;
+          }
+
+          var customer = document.getElementById("customer").value.trim();
+          var phone = document.getElementById("phone").value.trim();
+          var address = document.getElementById("address").value.trim();
+          var notes = document.getElementById("notes").value.trim();
+          var utrInput = document.getElementById("utrInput");
+          var utr = utrInput ? utrInput.value.trim() : "";
+          var breakdown = getPaymentBreakdown(summary.total);
+
+          var message = buildWhatsAppMessage(customer, phone, address, notes, summary, sharedLocation, breakdown, utr);
+          var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+          setStatus("Opening WhatsApp to send your order to 9824557353...");
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initStore);
+    } else {
+      initStore();
+    }
+  </script>
+</body>
+</html>
